@@ -131,22 +131,6 @@ export class Controls {
       this.greetingEl.removeAttribute('aria-label');
       this.poetryLetter.removeAttribute('title');
       document.getElementById('photo-edit-actions').classList.add('hidden');
-      const sharedActions = document.getElementById('photo-shared-actions');
-      if (sharedActions) {
-        sharedActions.classList.remove('hidden');
-        const photoMakeOwn = document.getElementById('btn-photo-make-own');
-        if (photoMakeOwn) photoMakeOwn.href = treeShareUrl();
-        const photoScatter = document.getElementById('btn-photo-scatter');
-        if (photoScatter && sharedTree.photos.length > 0) {
-          photoScatter.classList.remove('hidden');
-          photoScatter.addEventListener('click', () => {
-            this.closePhotoModal();
-            this.experience.setMode('SCATTER');
-            this.syncModeUI();
-            this.sound?.playSfx('explode');
-          });
-        }
-      }
       const makeTree = document.getElementById('make-own-tree');
       makeTree.href = treeShareUrl();
       makeTree.classList.remove('hidden');
@@ -620,9 +604,7 @@ export class Controls {
     if (!count) {
       const empty = document.createElement('div');
       empty.className = 'photo-empty';
-      empty.textContent = this.shared
-        ? '这份分享暂未附带照片挂件，点击上方「制作我的圣诞树」可上传照片并定制专属圣诞树。'
-        : '暂无挂件照片，点击「上传照片」即可添加到圣诞树。';
+      empty.textContent = '暂无挂件照片，点击「上传照片」即可添加到圣诞树。';
       this.photoGrid.appendChild(empty);
       return;
     }

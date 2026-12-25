@@ -5,6 +5,16 @@
 - **在线体验（GitHub Pages）**：https://saquer.github.io/tree/
 - **源码仓库**：https://github.com/Saquer/tree
 
+## 效果预览
+
+| 星河圣诞树与绚丽烟花 | 定制粒子文字烟花祝福 |
+| :---: | :---: |
+| <img src="./docs/images/preview-tree-fireworks.jpg" alt="星河圣诞树与绚丽烟花" width="420" /> | <img src="./docs/images/preview-blessing-text.jpg" alt="定制粒子文字烟花祝福" width="420" /> |
+
+| 3D 粒子照片烟花秀 | 星云散开与圆形流金照片画廊 |
+| :---: | :---: |
+| <img src="./docs/images/preview-photo-fireworks.jpg" alt="3D 粒子照片烟花秀" width="420" /> | <img src="./docs/images/preview-nebula-gallery.jpg" alt="星云散开与圆形流金照片画廊" width="420" /> |
+
 ## 核心特性
 
 - **螺旋生长开场动画 & 轻量 HDR Bloom**：8.7 万+ 分层星河粒子（12 圈波纹底座、四旋臂星盘、螺旋绸带、流苏、十字星芒、飘雪、流星与 SDF 五角星），搭配 1/4 分辨率轻量 3-Pass 泛光，高帧率流畅运行。
