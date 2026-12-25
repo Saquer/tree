@@ -6,4 +6,5 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+.vite/
 photo-backups/

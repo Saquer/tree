@@ -129,7 +129,7 @@ test('holds the blessing for five seconds then fades for three seconds before st
   const line = controls.poetryLinesEl.children[0];
   const startedFading = () => controls.introPoetry.classList.add.mock.calls
     .some((call) => call.arguments[0] === 'is-fading');
-  t.mock.timers.tick(313);
+  t.mock.timers.tick(519);
   assert.equal(line.textContent, '祝');
   assert.equal(startedFading(), false);
   t.mock.timers.tick(1);
@@ -156,7 +156,7 @@ test('keeps the default opening blessing and skips automatic fireworks on an emp
   const playback = [];
   controls.onOpeningPlaybackChange = () => playback.push(controls.openingPlaying);
   await controls.playIntroPoetry();
-  t.mock.timers.tick(3000);
+  t.mock.timers.tick(7000);
   assert.ok(controls.poetryLinesEl.children[0].textContent.length > 0);
   t.mock.timers.tick(5000);
   t.mock.timers.tick(3000);
@@ -180,7 +180,7 @@ test('automatic fireworks still play with a saved signer, firework text, or uplo
   const controls = mockOpening(t);
   const playOpening = async () => {
     await controls.playIntroPoetry();
-    t.mock.timers.tick(3000);
+    t.mock.timers.tick(7000);
     t.mock.timers.tick(5000);
     t.mock.timers.tick(3000);
   };

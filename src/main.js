@@ -49,23 +49,25 @@ function showFatalError(msg) {
 }
 
 async function start() {
-  const sound = new SoundEngine({ deferStart: true });
+  const sound = new SoundEngine();
+  sound.unlock({ fromGesture: false });
   const tryUnlockAudio = (e) => {
     if (e.target?.closest?.('#btn-sound, #btn-music-next')) return;
     sound.unlock({ fromGesture: true });
   };
-  for (const evt of ['touchend', 'click', 'keydown']) {
+  for (const evt of ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown']) {
     window.addEventListener(evt, tryUnlockAudio, { capture: true, passive: true });
   }
   const unlockInWeChat = () => {
-    if (!sound.readyToPlay) return;
     if (typeof window.WeixinJSBridge?.invoke === 'function') {
       window.WeixinJSBridge.invoke('getNetworkType', {}, () => sound.unlock({ fromGesture: true }));
     } else {
       sound.unlock({ fromGesture: true });
     }
   };
-  if (typeof window.WeixinJSBridge?.invoke !== 'function') {
+  if (typeof window.WeixinJSBridge?.invoke === 'function') {
+    unlockInWeChat();
+  } else {
     document.addEventListener('WeixinJSBridgeReady', unlockInWeChat, { once: true });
   }
   document.addEventListener('visibilitychange', () => sound.setPageHidden(document.hidden));

@@ -99,7 +99,7 @@ export class Experience {
       window.matchMedia('(pointer: coarse)').matches ||
       Math.min(window.innerWidth, window.innerHeight) < 650;
 
-    this.quality = 'medium';
+    this.quality = 'high';
     this.themeId = 'classicEmerald';
     this.targetTheme = THEMES[this.themeId];
 
@@ -328,7 +328,7 @@ export class Experience {
   }
 
   setQuality(qualityId) {
-    const preset = QUALITY_PRESETS[qualityId] || QUALITY_PRESETS.medium;
+    const preset = QUALITY_PRESETS[qualityId] || QUALITY_PRESETS.high;
     this.quality = preset.id;
     const scale = this.mobile ? preset.scaleMobile : preset.scaleDesktop;
     const t0 = performance.now();
@@ -817,7 +817,7 @@ export class Experience {
     const cssW = Math.max(1, this.canvas.clientWidth || window.innerWidth);
     const cssH = Math.max(1, this.canvas.clientHeight || window.innerHeight);
 
-    const preset = QUALITY_PRESETS[this.quality] || QUALITY_PRESETS.medium;
+    const preset = QUALITY_PRESETS[this.quality] || QUALITY_PRESETS.high;
     let dpr = Math.min(window.devicePixelRatio || 1, this.mobile ? Math.min(1.2, preset.maxDpr) : preset.maxDpr);
     let maxDim = this.mobile ? 960 : preset.maxDim;
     if (this.gesturePerformanceMode) {

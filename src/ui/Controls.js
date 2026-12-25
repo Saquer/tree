@@ -15,6 +15,11 @@ const BLESSING_STORAGE_KEY = 'galaxy_tree_blessing';
 const DEFAULT_GREETING = 'Merry Christmas';
 const POETRY_HOLD_MS = 5000;
 const POETRY_FADE_MS = 3000;
+const POETRY_TO_CHAR_MS = 75;
+const POETRY_TO_PAUSE_MS = 280;
+const POETRY_LINE_CHAR_MS = 85;
+const POETRY_LINE_PAUSE_MS = 260;
+const POETRY_EMPTY_LINE_MS = 140;
 
 const DEFAULT_BLESSING = {
   to: 'TO: 亲爱的你',
@@ -357,10 +362,10 @@ export class Controls {
           this.poetryToEl.textContent = toChars.slice(0, i + 1).join('');
           this.poetryToEl.appendChild(cursor);
         }, t);
-        t += 36;
+        t += POETRY_TO_CHAR_MS;
       });
-      lastCharacterAt = t - 36;
-      t += 160;
+      lastCharacterAt = t - POETRY_TO_CHAR_MS;
+      t += POETRY_TO_PAUSE_MS;
     }
 
     (this.blessing.lines || []).forEach((lineText) => {
@@ -370,7 +375,7 @@ export class Controls {
 
       const chars = Array.from(lineText);
       if (!chars.length) {
-        t += 90;
+        t += POETRY_EMPTY_LINE_MS;
         return;
       }
       chars.forEach((_, ci) => {
@@ -378,10 +383,10 @@ export class Controls {
           lineDiv.textContent = chars.slice(0, ci + 1).join('');
           lineDiv.appendChild(cursor);
         }, t);
-        t += 38;
+        t += POETRY_LINE_CHAR_MS;
       });
-      lastCharacterAt = t - 38;
-      t += 120;
+      lastCharacterAt = t - POETRY_LINE_CHAR_MS;
+      t += POETRY_LINE_PAUSE_MS;
     });
 
     // 最后一个字出现后完整停留 5 秒，再淡出 3 秒并检查是否有内容可播放。
