@@ -731,9 +731,7 @@ select:focus-visible,
   .divider,
   .quality-wrap,
   .status,
-  .brand-mark,
-  body.shared-mode #make-own-tree,
-  body.shared-mode #btn-reset {
+  .brand-mark {
     display: none !important;
   }
 
@@ -894,6 +892,7 @@ select:focus-visible,
 .photo-modal-card {
   width: min(520px, calc(94 * var(--view-w)));
   max-height: calc(82 * var(--view-h));
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 12px;
